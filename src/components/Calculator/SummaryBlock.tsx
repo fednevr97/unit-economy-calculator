@@ -1,6 +1,7 @@
 // Импорт необходимых зависимостей
-import React from 'react';
+import React, { useState } from 'react';
 import type { ProductData } from '../../types/calculator';
+import { Input } from '../UI/Input';
 import styles from './styles.module.css';
 
 // Интерфейс пропсов компонента
@@ -8,6 +9,7 @@ interface SummaryBlockProps {
   product: ProductData;     // Данные товара
   isExpanded: boolean;      // Флаг раскрытого состояния
   onToggle: () => void;     // Обработчик переключения состояния
+  onNameChange?: (name: string) => void; // Обработчик изменения имени
 }
 
 /**
@@ -20,8 +22,10 @@ interface SummaryBlockProps {
 export const SummaryBlock: React.FC<SummaryBlockProps> = ({ 
   product, 
   isExpanded,
-  onToggle 
+  onToggle,
+  onNameChange
 }) => {
+  const [isEditingName, setIsEditingName] = useState(false);
   // Расчет прибыли и маржинальности
   const profitWB = (product.wbPrice || 0) - (product.totalUnitCost || 0);
   const profitOzon = (product.ozonPrice || 0) - (product.totalUnitCost || 0);
@@ -34,7 +38,30 @@ export const SummaryBlock: React.FC<SummaryBlockProps> = ({
       <div className={styles.summaryHeader} onClick={onToggle}>
         {/* Название товара и иконка свернуть/развернуть */}
         <h3 className={styles.summaryTitle}>
-          {product.name} - Итоговые показатели
+          {isEditingName && onNameChange ? (
+            <Input
+              value={product.name}
+              onChange={(value) => {
+                onNameChange(value);
+                setIsEditingName(false);
+              }}
+              placeholder="Название товара"
+              className={styles.nameInput}
+            />
+          ) : (
+            <span 
+              onClick={(e) => {
+                if (onNameChange) {
+                  e.stopPropagation();
+                  setIsEditingName(true);
+                }
+              }}
+              style={{ cursor: onNameChange ? 'pointer' : 'default' }}
+            >
+              {product.name}
+            </span>
+          )}
+          {' - Итоговые показатели'}
           <span className={styles.toggleIcon}>
             {isExpanded ? '▼' : '▶'}
           </span>

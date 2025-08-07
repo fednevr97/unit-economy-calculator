@@ -211,6 +211,18 @@
   color: white;            /* Цвет текста */
 }
 
+/* Поле ввода имени товара */
+.nameInput {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+  min-width: 200px;
+}
+
 /* Иконка переключения в блоке итогов */
 .toggleIcon {
   font-size: 1rem;         /* Размер шрифта */
