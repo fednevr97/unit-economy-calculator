@@ -152,6 +152,7 @@ export const Calculator: React.FC = () => {
               product={product} // Данные товара
               isExpanded={!state.collapsedBlocks.includes(`summary-${product.id}`)} // Флаг раскрытия
               onToggle={() => actions.toggleBlock(`summary-${product.id}`)} // Обработчик
+              onNameChange={(name) => actions.updateField(product.id, 'name', name)} // Обработчик изменения имени
             />
             
             {/* Блок действий с товаром */}
