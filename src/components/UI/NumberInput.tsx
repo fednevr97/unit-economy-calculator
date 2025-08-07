@@ -5,7 +5,7 @@ import styles from './NumberInput.module.css';
 
 // Интерфейс пропсов компонента
 interface NumberInputProps {
-    value: number;                     // Текущее значение
+    value: number | undefined;         // Текущее значение (может быть undefined)
     onChange: (value: number) => void; // Обработчик изменения
     className?: string;                // Дополнительные CSS-классы
     step?: number;                     // Шаг изменения (по умолчанию 0.01)
@@ -86,7 +86,7 @@ export const NumberInput: React.FC<NumberInputProps> = ({
         <div className={`${styles.container} ${className}`}>
             <input
                 type="number"             // Тип поля - число
-                value={value === 0 ? '' : value.toString()} // Пустая строка для 0
+                value={value === 0 ? '' : (value?.toString() || '')} // Пустая строка для 0 или undefined
                 onChange={handleChange}    // Обработчик изменения
                 step={step}               // Шаг изменения
                 min={min}                 // Минимальное значение

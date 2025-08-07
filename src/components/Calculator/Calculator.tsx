@@ -198,7 +198,7 @@ export const Calculator: React.FC = () => {
                       <CalculatorRow
                         key={`${product.id}-${field}`}
                         label={getFieldLabel(field)} // Человекочитаемое название
-                        value={product[field as keyof typeof product] as number} // Текущее значение
+                        value={(product[field as keyof typeof product] as number) ?? 0} // Текущее значение с fallback
                         onChange={(value) => actions.updateField(
                           product.id, 
                           field as keyof typeof product, 
