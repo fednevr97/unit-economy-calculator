@@ -42,14 +42,45 @@ const validateLoadedState = (state: unknown): state is CalculatorState => {
  * @returns Объект с дефолтными значениями товара
  */
 const createDefaultProduct = (): Partial<ProductData> => ({
-  chinaPrice: 0,             // Цена в Китае
-  batchSize: 1,              // Размер партии
-  weight: 0.1,               // Вес единицы товара (кг)
+  // Основные параметры ценообразования
+  wbPrice: 0,                 // Цена на Wildberries
+  ozonPrice: 0,               // Цена на Ozon
+  
+  // Параметры закупки из Китая
+  chinaPrice: 0,              // Цена в Китае
+  batchSize: 1,               // Размер партии
+  weight: 0.1,                // Вес единицы товара (кг)
   packagingWeightPercent: 10, // Процент упаковки от веса
-  yuanRate: 12.5,            // Курс юаня
-  usdRate: 82,               // Курс доллара
-  commission: 5,             // Комиссия (%)
-  // ...остальные параметры с дефолтными значениями
+  
+  // Курсы валют
+  yuanRate: 12.5,             // Курс юаня
+  usdRate: 82,                // Курс доллара
+  
+  // Финансовые параметры
+  commission: 5,              // Комиссия (%)
+  chinaDeliveryCost: 0,       // Доставка до склада в Китае (юани)
+  chinaAdditionalCosts: 0,    // Дополнительные расходы по Китаю (юани)
+  
+  // Логистические параметры
+  moscowDeliveryRate: 0,      // Тариф доставки до Москвы ($/кг)
+  moscowToWarehouseCost: 0,   // Доставка из Москвы на склад (руб)
+  additionalDeliveryCosts: 0, // Доп. транспортные расходы (руб)
+  
+  // Параметры подготовки товара
+  defectRate: 0,              // Процент брака (%)
+  preparationCost: 0,         // Стоимость подготовки единицы (руб)
+  sendingCost: 0,             // Стоимость отправки на маркетплейс (руб)
+  
+  // Параметры продаж
+  deliveryToCustomer: 0,      // Стоимость доставки до клиента (руб)
+  returnCost: 0,              // Стоимость возврата невыкупленного (руб)
+  buyoutPercent: 100,         // Процент выкупа (%)
+  sellingCommission: 0,       // Комиссия площадки за продажу (%)
+  
+  // Дополнительные параметры
+  tkCostPer: 0,               // Стоимость транспортной компании за единицу
+  productAcceptance: 0,       // Стоимость приемки товара (руб)
+  storage: 0                  // Стоимость хранения (руб/мес)
 });
 
 /**

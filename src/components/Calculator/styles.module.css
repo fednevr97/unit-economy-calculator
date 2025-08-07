@@ -67,6 +67,18 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); /* Усиленная тень */
 }
 
+/* Секция названия товара */
+.productNameSection {
+  margin-bottom: 20px;       /* Отступ снизу */
+  padding-bottom: 15px;      /* Внутренний отступ снизу */
+  border-bottom: 1px solid #f0f0f0; /* Разделительная линия */
+}
+
+/* Стили для поля ввода названия товара */
+.productNameInput {
+  margin-bottom: 0;          /* Убираем стандартный отступ */
+}
+
 /* Заголовок товара */
 .productHeader {
   margin-bottom: 20px;     /* Отступ снизу */

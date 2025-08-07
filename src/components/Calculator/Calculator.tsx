@@ -10,6 +10,8 @@ import styles from './styles.module.css';
 import { SummaryBlock } from './SummaryBlock';
 // UI-компонент кнопки
 import { Button } from '../UI/Button';
+// UI-компонент текстового поля
+import { Input } from '../UI/Input';
 // Компонент действий с товаром
 import { ProductActions } from './ProductActions';
 
@@ -147,6 +149,17 @@ export const Calculator: React.FC = () => {
       <div className={styles.productsList}>
         {state.products.map(product => (
           <div key={product.id} className={styles.productCard}>
+            {/* Поле ввода названия товара */}
+            <div className={styles.productNameSection}>
+              <Input
+                value={product.name || ''}
+                onChange={(value) => actions.updateField(product.id, 'name', value)}
+                placeholder="Введите название товара"
+                label="Название товара"
+                className={styles.productNameInput}
+              />
+            </div>
+            
             {/* Блок с итоговой информацией */}
             <SummaryBlock
               product={product} // Данные товара
@@ -185,7 +198,7 @@ export const Calculator: React.FC = () => {
                       <CalculatorRow
                         key={`${product.id}-${field}`}
                         label={getFieldLabel(field)} // Человекочитаемое название
-                        value={product[field as keyof typeof product] as number} // Текущее значение
+                        value={(product[field as keyof typeof product] as number) ?? 0} // Текущее значение с fallback
                         onChange={(value) => actions.updateField(
                           product.id, 
                           field as keyof typeof product, 
