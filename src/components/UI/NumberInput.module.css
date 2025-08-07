@@ -1,0 +1,47 @@
+/* Основной контейнер для инпута и связанных элементов */
+.container {
+  position: relative;    /* Для позиционирования дочерних элементов */
+  display: flex;         /* Flex-контейнер */
+  flex-direction: column; /* Вертикальное расположение */
+  width: 100%;           /* Занимает всю доступную ширину */
+}
+
+/* Базовые стили текстового поля */
+.input {
+  padding: 10px 14px;     /* Внутренние отступы */
+  border: 2px solid #e9ecef; /* Цвет границы */
+  border-radius: 8px;     /* Скругление углов */
+  font-size: 14px;        /* Размер шрифта */
+  width: 100%;           /* Ширина на весь контейнер */
+  box-sizing: border-box; /* Учет padding в ширине */
+  background-color: #fff; /* Белый фон */
+  transition: all 0.2s ease; /* Плавные анимации */
+  font-family: inherit;   /* Наследование шрифта */
+}
+
+/* Стили для активного/фокусированного состояния */
+.input:focus {
+  outline: none;         /* Убираем стандартный outline */
+  border-color: #667eea; /* Синяя граница при фокусе */
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15); /* Свечение */
+  background-color: #fff; /* Белый фон */
+}
+
+/* Стили для ошибочного состояния */
+.input.error {
+  border-color: #ff6b6b;  /* Красная граница */
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.15); /* Красное свечение */
+  background-color: #fff5f5; /* Светло-красный фон */
+}
+
+/* Стили для сообщения об ошибке */
+.errorMessage {
+  color: #ff6b6b;        /* Красный текст */
+  font-size: 12px;       /* Меньший размер шрифта */
+  margin-top: 6px;       /* Отступ сверху */
+  font-weight: 500;      /* Полужирный текст */
+  padding: 4px 8px;      /* Внутренние отступы */
+  background-color: #fff5f5; /* Светло-красный фон */
+  border-radius: 4px;    /* Скругление углов */
+  border-left: 3px solid #ff6b6b; /* Красная полоса слева */
+}

@@ -1,0 +1,54 @@
+/* Базовые стили для всех кнопок */
+.button {
+  padding: 12px 24px;          /* Вертикальные/горизонтальные отступы */
+  border-radius: 8px;          /* Скругление углов */
+  font-size: 14px;             /* Размер шрифта */
+  font-weight: 500;            /* Полужирное начертание */
+  cursor: pointer;             /* Курсор-указатель */
+  transition: all 0.2s ease;   /* Плавные анимации всех свойств */
+  border: none;                /* Убираем границу */
+  font-family: inherit;        /* Наследуем шрифт */
+  display: inline-flex;        /* Flex-контейнер */
+  align-items: center;         /* Выравнивание по центру вертикально */
+  justify-content: center;     /* Выравнивание по центру горизонтально */
+  gap: 8px;                    /* Расстояние между иконкой и текстом */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Тень */
+}
+
+/* Модификатор для маленьких кнопок */
+.button.small {
+  padding: 8px 16px;           /* Меньшие отступы */
+  font-size: 13px;             /* Уменьшенный размер шрифта */
+  border-radius: 6px;          /* Меньшее скругление */
+}
+
+/* Стили для primary-кнопки */
+.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Градиент */
+  color: white;                /* Белый текст */
+  border: none;                /* Без границы */
+}
+
+/* Эффекты при наведении на primary-кнопку */
+.primary:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); /* Инвертированный градиент */
+  transform: translateY(-1px); /* Смещение вверх */
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); /* Усиленная тень */
+}
+
+/* Стили для outlined-кнопки */
+.outlined {
+  background: transparent;     /* Прозрачный фон */
+  border: 2px solid #667eea;   /* Граница */
+  color: #667eea;              /* Цвет текста как у границы */
+  box-shadow: none;            /* Без тени */
+}
+
+/* Эффекты при наведении на outlined-кнопку */
+.outlined:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Градиентный фон */
+  color: white;                /* Белый текст */
+  border-color: transparent;   /* Прозрачная граница */
+  transform: translateY(-1px); /* Смещение вверх */
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); /* Тень */
+}

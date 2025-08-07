@@ -1,0 +1,38 @@
+/* Основные стили для корневого элемента приложения */
+.app {
+  /* Набор системных шрифтов с резервными вариантами */
+  font-family: 
+    -apple-system,       /* Системный шрифт для macOS/iOS */
+    BlinkMacSystemFont,  /* Для Chrome на macOS */
+    'Segoe UI',         /* Windows */
+    'Roboto',           /* Android */
+    'Oxygen',
+    'Ubuntu',
+    'Cantarell',
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',   /* Стандартный sans-serif */
+    sans-serif;         /* Резервный вариант */
+
+  /* Сглаживание шрифтов для лучшего отображения */
+  -webkit-font-smoothing: antialiased;  /* Для WebKit/Blink браузеров */
+  -moz-osx-font-smoothing: grayscale;   /* Для Firefox на macOS */
+
+  /* Цвет фона - светлый серо-голубой */
+  background-color: #f5f7fa;
+
+  /* Минимальная высота - весь экран */
+  min-height: 100vh;
+
+  /* Внутренние отступы по краям */
+  padding: 20px;
+}
+
+/* Стили для заголовка первого уровня в приложении */
+.app h1 {
+  text-align: center;    /* Выравнивание по центру */
+  color: #2c3e50;       /* Темно-синий цвет текста */
+  margin-bottom: 30px;  /* Отступ снизу */
+  font-size: 2.5rem;    /* Крупный размер шрифта (~40px) */
+  font-weight: 600;     /* Полужирное начертание */
+}

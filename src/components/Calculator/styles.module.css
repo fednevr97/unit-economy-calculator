@@ -1,0 +1,390 @@
+/* Основной контейнер калькулятора */
+.calculator {
+  max-width: 1400px;        /* Ограничение максимальной ширины */
+  margin: 0 auto;           /* Центрирование по горизонтали */
+  padding: 20px;            /* Внутренние отступы */
+  background-color: #fff;   /* Белый фон */
+  border-radius: 12px;      /* Скругление углов */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Тень с размытием */
+}
+
+/* Шапка калькулятора */
+.header {
+  display: flex;
+  justify-content: space-between; /* Распределение пространства */
+  align-items: center;      /* Вертикальное выравнивание */
+  margin-bottom: 30px;      /* Внешний отступ снизу */
+  padding-bottom: 20px;     /* Внутренний отступ снизу */
+  border-bottom: 2px solid #f0f0f0; /* Граница снизу */
+  flex-direction: column;   /* Расположение элементов в колонку */
+}
+
+/* Блок управления валютами */
+.currencyControls {
+  display: flex;
+  gap: 20px;               /* Расстояние между элементами */
+  align-items: center;      /* Выравнивание по центру */
+}
+
+/* Стили для подписей полей валют */
+.currencyControls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;                /* Расстояние между текстом и полем ввода */
+  font-weight: 500;        /* Полужирный шрифт */
+  color: #333;             /* Цвет текста */
+}
+
+/* Поля ввода для валют */
+.currencyControls input {
+  width: 100px;            /* Фиксированная ширина */
+  padding: 8px 12px;       /* Внутренние отступы */
+  border: 1px solid #ddd;  /* Граница */
+  border-radius: 6px;      /* Скругление углов */
+  font-size: 14px;         /* Размер шрифта */
+  text-align: center;      /* Выравнивание текста по центру */
+}
+
+/* Список товаров */
+.productsList {
+  display: flex;
+  flex-direction: column;  /* Вертикальное расположение */
+  gap: 30px;               /* Расстояние между элементами */
+}
+
+/* Карточка товара */
+.productCard {
+  border: 1px solid #e0e0e0; /* Граница */
+  border-radius: 12px;     /* Скругление углов */
+  padding: 20px;           /* Внутренние отступы */
+  background-color: #fff;  /* Белый фон */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Легкая тень */
+  transition: box-shadow 0.2s ease; /* Плавное изменение тени */
+}
+
+/* Эффект при наведении на карточку */
+.productCard:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); /* Усиленная тень */
+}
+
+/* Заголовок товара */
+.productHeader {
+  margin-bottom: 20px;     /* Отступ снизу */
+  padding-bottom: 15px;    /* Отступ внутри снизу */
+  border-bottom: 2px solid #f0f0f0; /* Разделительная линия */
+}
+
+/* Группа полей */
+.fieldGroup {
+  margin-bottom: 20px;     /* Отступ между группами */
+}
+
+/* Заголовок группы полей */
+.groupHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;      /* Внутренние отступы */
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); /* Градиентный фон */
+  border-radius: 8px;      /* Скругление углов */
+  cursor: pointer;         /* Указатель при наведении */
+  user-select: none;       /* Запрет выделения текста */
+  transition: all 0.2s ease; /* Плавные анимации */
+  border: 1px solid #e9ecef; /* Граница */
+}
+
+/* Эффект при наведении на заголовок группы */
+.groupHeader:hover {
+  background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%); /* Измененный градиент */
+  transform: translateY(-1px); /* Смещение вверх */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Тень */
+}
+
+/* Иконка переключения */
+.toggleIcon {
+  font-weight: bold;       /* Жирное начертание */
+}
+
+/* Поля внутри группы */
+.groupFields {
+  padding: 15px 10px;      /* Внутренние отступы */
+  display: grid;
+  grid-template-columns: 1fr; /* Одна колонка */
+  gap: 15px;               /* Расстояние между элементами */
+}
+
+/* Строка поля */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;         /* Вертикальные отступы */
+  border-bottom: 1px solid #f0f0f0; /* Разделительная линия */
+  transition: background-color 0.2s ease; /* Плавное изменение фона */
+}
+
+/* Подпись поля */
+.label {
+  font-weight: 500;        /* Полужирный шрифт */
+  color: #2c3e50;          /* Цвет текста */
+  flex: 1;                 /* Занимает все доступное пространство */
+  font-size: 14px;         /* Размер шрифта */
+}
+
+/* Контейнер значения */
+.valueContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;                /* Расстояние между элементами */
+  min-width: 180px;        /* Минимальная ширина */
+  justify-content: flex-end; /* Выравнивание по правому краю */
+}
+
+/* Значение поля */
+.value {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Source Code Pro', monospace; /* Моноширинный шрифт */
+  color: #2c3e50;          /* Цвет текста */
+  font-weight: 500;        /* Полужирный шрифт */
+  font-size: 14px;         /* Размер шрифта */
+}
+
+/* Поле ввода */
+.input {
+  width: 120px;            /* Фиксированная ширина */
+  text-align: right;       /* Выравнивание текста по правому краю */
+  padding: 8px 12px;       /* Внутренние отступы */
+  border: 1px solid #ddd;  /* Граница */
+  border-radius: 6px;      /* Скругление углов */
+  font-size: 14px;         /* Размер шрифта */
+  font-family: inherit;    /* Наследование шрифта */
+}
+
+/* Единицы измерения */
+.unit {
+  color: #6c757d;          /* Цвет текста */
+  font-size: 12px;         /* Размер шрифта */
+  min-width: 40px;         /* Минимальная ширина */
+  font-weight: 500;        /* Полужирный шрифт */
+}
+
+/* Блок с итоговой информацией */
+.summaryBlock {
+  border: 1px solid #e0e0e0; /* Граница */
+  border-radius: 12px;     /* Скругление углов */
+  margin-bottom: 25px;     /* Отступ снизу */
+  overflow: hidden;        /* Скрытие выходящего за границы контента */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Тень */
+  transition: box-shadow 0.2s ease; /* Плавное изменение тени */
+}
+
+/* Эффект при наведении на блок */
+.summaryBlock:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); /* Усиленная тень */
+}
+
+/* Заголовок блока с итогами */
+.summaryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;      /* Внутренние отступы */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Градиентный фон */
+  cursor: pointer;         /* Указатель при наведении */
+  transition: all 0.2s ease; /* Плавные анимации */
+  color: white;            /* Цвет текста */
+}
+
+/* Эффект при наведении на заголовок */
+.summaryHeader:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); /* Инвертированный градиент */
+  transform: translateY(-1px); /* Смещение вверх */
+}
+
+/* Заголовок в блоке итогов */
+.summaryTitle {
+  margin: 0;               /* Убираем внешние отступы */
+  font-size: 1.2rem;       /* Размер шрифта */
+  font-weight: 600;        /* Жирное начертание */
+  display: flex;
+  align-items: center;
+  gap: 15px;               /* Расстояние между элементами */
+  color: white;            /* Цвет текста */
+}
+
+/* Иконка переключения в блоке итогов */
+.toggleIcon {
+  font-size: 1rem;         /* Размер шрифта */
+  color: rgba(255, 255, 255, 0.8); /* Полупрозрачный белый */
+  transition: transform 0.2s ease; /* Плавное вращение */
+}
+
+/* Контейнер для метрик */
+.summaryMetrics {
+  display: flex;
+  gap: 30px;               /* Расстояние между элементами */
+  margin-top: 15px;        /* Отступ сверху */
+}
+
+/* Отдельная метрика */
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;                /* Расстояние между элементами */
+  background: rgba(255, 255, 255, 0.1); /* Полупрозрачный фон */
+  padding: 8px 12px;       /* Внутренние отступы */
+  border-radius: 6px;      /* Скругление углов */
+}
+
+/* Подпись метрики */
+.metricLabel {
+  font-weight: 500;        /* Полужирный шрифт */
+  color: rgba(255, 255, 255, 0.9); /* Почти белый цвет */
+  font-size: 14px;         /* Размер шрифта */
+}
+
+/* Значение метрики */
+.metricValue {
+  font-weight: bold;       /* Жирное начертание */
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Source Code Pro', monospace; /* Моноширинный шрифт */
+  color: white;            /* Цвет текста */
+  font-size: 16px;         /* Размер шрифта */
+}
+
+/* Детализированные метрики */
+.detailedMetrics {
+  padding: 25px;           /* Внутренние отступы */
+  background-color: #fff;  /* Белый фон */
+}
+
+/* Сетка для метрик */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Адаптивная сетка */
+  gap: 30px;               /* Расстояние между колонками */
+}
+
+/* Колонка метрик */
+.metricsColumn {
+  display: flex;
+  flex-direction: column;  /* Вертикальное расположение */
+  gap: 12px;               /* Расстояние между элементами */
+  background: #f8f9fa;     /* Цвет фона */
+  padding: 20px;           /* Внутренние отступы */
+  border-radius: 8px;      /* Скругление углов */
+  border: 1px solid #e9ecef; /* Граница */
+}
+
+/* Заголовок колонки */
+.columnTitle {
+  margin: 0 0 15px 0;     /* Внешние отступы */
+  padding-bottom: 10px;    /* Внутренний отступ снизу */
+  border-bottom: 2px solid #dee2e6; /* Разделительная линия */
+  color: #2c3e50;          /* Цвет текста */
+  font-weight: 600;        /* Жирное начертание */
+  font-size: 16px;         /* Размер шрифта */
+}
+
+/* Строка метрики */
+.metricRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;          /* Вертикальные отступы */
+  border-bottom: 1px solid #f0f0f0; /* Разделительная линия */
+}
+
+/* Убираем границу у последней строки */
+.metricRow:last-child {
+  border-bottom: none;
+}
+
+/* Итоговое значение */
+.totalValue {
+  font-weight: bold;       /* Жирное начертание */
+  color: #1976d2;          /* Синий цвет */
+  font-size: 16px;         /* Размер шрифта */
+}
+
+/* Контейнер для полей ввода */
+.container {
+  position: relative;      /* Относительное позиционирование */
+}
+
+/* Общие стили для полей ввода */
+.input {
+  width: 100%;             /* Ширина на весь контейнер */
+  padding: 6px 8px;        /* Внутренние отступы */
+  border: 1px solid #ddd;  /* Граница */
+  border-radius: 4px;      /* Скругление углов */
+  font-size: 14px;         /* Размер шрифта */
+}
+
+/* Стиль для ошибочного поля */
+.input.error {
+  border-color: #ff4444;   /* Красная граница */
+  background-color: #fff9f9; /* Светло-красный фон */
+}
+
+/* Сообщение об ошибке */
+.errorMessage {
+  position: absolute;      /* Абсолютное позиционирование */
+  top: 100%;               /* Позиционирование снизу */
+  left: 0;                 /* Выравнивание по левому краю */
+  margin-top: 2px;         /* Небольшой отступ сверху */
+  font-size: 12px;         /* Размер шрифта */
+  color: #ff4444;          /* Красный цвет */
+  white-space: nowrap;     /* Запрет переноса строк */
+}
+
+/* Блок управления */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;               /* Расстояние между элементами */
+}
+
+/* Кнопка сброса */
+.resetButton {
+  padding: 10px 20px;      /* Внутренние отступы */
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); /* Градиентный фон */
+  border: none;            /* Убираем границу */
+  border-radius: 8px;      /* Скругление углов */
+  cursor: pointer;         /* Указатель при наведении */
+  transition: all 0.2s ease; /* Плавные анимации */
+  color: white;            /* Цвет текста */
+  font-weight: 500;        /* Полужирный шрифт */
+  font-size: 14px;         /* Размер шрифта */
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3); /* Тень */
+}
+
+/* Эффект при наведении на кнопку */
+.resetButton:hover {
+  background: linear-gradient(135deg, #ee5a52 0%, #ff6b6b 100%); /* Инвертированный градиент */
+  transform: translateY(-1px); /* Смещение вверх */
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4); /* Усиленная тень */
+}
+
+/* Контейнер для кнопок действий */
+.actionsContainer {
+  display: flex;
+  gap: 12px;               /* Расстояние между кнопками */
+  margin-top: 25px;        /* Отступ сверху */
+  padding-bottom: 20px;    /* Отступ снизу */
+  border-top: 2px solid #f0f0f0; /* Разделительная линия сверху */
+  justify-content: center; /* Центрирование по горизонтали */
+}
+
+/* Стиль для опасных кнопок (удаление) */
+.dangerButton {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); /* Градиентный фон */
+  color: white;            /* Цвет текста */
+  border: none;            /* Убираем границу */
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3); /* Тень */
+}
+
+/* Эффект при наведении на опасную кнопку */
+.dangerButton:hover {
+  background: linear-gradient(135deg, #ee5a52 0%, #ff6b6b 100%); /* Инвертированный градиент */
+  transform: translateY(-1px); /* Смещение вверх */
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4); /* Усиленная тень */
+}

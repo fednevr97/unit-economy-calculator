@@ -1,0 +1,96 @@
+/**
+ * Глобальный сброс box model
+ * Все элементы включают padding и border в свою ширину/высоту
+ */
+ * {
+  box-sizing: border-box;
+}
+
+/**
+ * Базовые стили для body
+ * Сброс отступов и установка основных параметров
+ */
+body {
+  margin: 0;          /* Убираем стандартные отступы */
+  padding: 0;         /* Убираем стандартные отступы */
+  font-family:        /* Системный стек шрифтов */
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Roboto',
+    'Oxygen',
+    'Ubuntu',
+    'Cantarell',
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;  /* Сглаживание для WebKit */
+  -moz-osx-font-smoothing: grayscale;   /* Сглаживание для Firefox */
+  background-color: #f5f7fa;            /* Светлый серо-голубой фон */
+}
+
+/**
+ * Корневой элемент приложения
+ * Занимает минимум всю высоту экрана
+ */
+#root {
+  min-height: 100vh;  /* Минимум 100% высоты viewport */
+}
+
+/* ========== Глобальные стили элементов ========== */
+
+/**
+ * Стили для всех кнопок
+ */
+button {
+  font-family: inherit;   /* Наследование шрифта */
+  border: none;           /* Убираем стандартную рамку */
+  cursor: pointer;        /* Курсор-указатель */
+  transition: all 0.2s ease; /* Плавные анимации */
+}
+
+button:focus {
+  outline: none;         /* Убираем стандартный outline */
+}
+
+/**
+ * Стили для всех текстовых инпутов
+ */
+input {
+  font-family: inherit;   /* Наследование шрифта */
+  border: 1px solid #ddd; /* Светлая серая рамка */
+  border-radius: 4px;     /* Скругление углов */
+  padding: 8px 12px;      /* Внутренние отступы */
+  font-size: 14px;        /* Размер шрифта */
+  transition: border-color 0.2s ease; /* Анимация изменения рамки */
+}
+
+input:focus {
+  outline: none;                   /* Убираем стандартный outline */
+  border-color: #1976d2;           /* Синяя рамка при фокусе */
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.25); /* Свечение */
+}
+
+/* ========== Утилитарные классы ========== */
+
+/**
+ * Класс для успешных сообщений
+ */
+.success {
+  color: #2e7d32;  /* Темно-зеленый */
+}
+
+/**
+ * Класс для ошибок
+ */
+.error {
+  color: #c62828;  /* Темно-красный */
+}
+
+/**
+ * Класс для предупреждений
+ */
+.warning {
+  color: #f57c00;  /* Оранжевый */
+}
